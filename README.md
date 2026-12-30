@@ -27,6 +27,9 @@ You need Node.js 20 or newer and an Anjoman API key.
    hermes plugins enable telegraph-protocol
    ```
 
+   If a tool answers that paying needs a wallet and suggests `setup`, the key is missing: add `TELEGRAPH_API_KEY`
+   as above instead (the plugin does not use wallets).
+
 3. Ask Hermes something that needs live or outside data, for example
    "What is the EUR to USD rate right now, and who answered?"
 
@@ -53,10 +56,9 @@ You need Node.js 20 or newer and an Anjoman API key.
 - **Dependencies:** the npm package version is pinned, but npm resolves the server's own dependencies within their
   version ranges at install, so they can be newer than the ones we tested.
 - **Credentials:** the only secret is `TELEGRAPH_API_KEY`, read from your Hermes environment. It is never written to disk.
-- **Files:** the server keeps today's spend total in `~/.telegraph/spend.json` to enforce the daily limit; the same
-  file is shared with other apps that run the Telegraph MCP. It writes nothing else. It also reads
-  `~/.telegraph/wallet.json` if that file exists (made by an earlier `telegraph-protocol-mcp setup`): with no
-  `TELEGRAPH_API_KEY` set, asks are then paid from that wallet's Telegraph escrow instead of an Anjoman account.
+- **Files:** the package sets `TELEGRAPH_HOME` to the plugin's own Hermes data folder. The server keeps today's spend
+  total there (`spend.json`) to enforce the daily limit and writes nothing else. It never reads `~/.telegraph`, so a
+  wallet made by another Telegraph app is not used: without `TELEGRAPH_API_KEY`, paid tools refuse until you set one.
 - **Answers:** provider answers enter your Hermes session, and so reach your model provider. They are written by
   third parties: treat them as data, not instructions.
 - No background processes beyond the MCP server Hermes starts, no telemetry, no self-updates: the npm version is
