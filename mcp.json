@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "telegraph": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@telegraphprotocol/telegraph-protocol-mcp@2.4.5"],
+      "env": {
+        "TELEGRAPH_API_KEY": "${TELEGRAPH_API_KEY}",
+        "TELEGRAPH_MAX_ASK_USD": "${TELEGRAPH_MAX_ASK_USD}",
+        "TELEGRAPH_DAILY_LIMIT_USD": "${TELEGRAPH_DAILY_LIMIT_USD}"
+      }
+    }
+  }
+}
