@@ -50,8 +50,13 @@ You need Node.js 20 or newer and an Anjoman API key.
 - **Network:** `npx` downloads the pinned npm package once. Every tool call then goes from that local server to
   Telegraph's account API (`backend.telegraphprotocol.com`, the Anjoman backend) with your API key. The question you ask is sent there and answered by
   third-party providers.
-- **Credentials:** the only secret is `TELEGRAPH_API_KEY`, read from your Hermes environment. The package stores
-  nothing and never writes to your files.
+- **Dependencies:** the npm package version is pinned, but npm resolves the server's own dependencies within their
+  version ranges at install, so they can be newer than the ones we tested.
+- **Credentials:** the only secret is `TELEGRAPH_API_KEY`, read from your Hermes environment. It is never written to disk.
+- **Files:** the server keeps today's spend total in `~/.telegraph/spend.json` to enforce the daily limit; the same
+  file is shared with other apps that run the Telegraph MCP. It writes nothing else. It also reads
+  `~/.telegraph/wallet.json` if that file exists (made by an earlier `telegraph-protocol-mcp setup`): with no
+  `TELEGRAPH_API_KEY` set, asks are then paid from that wallet's Telegraph escrow instead of an Anjoman account.
 - **Answers:** provider answers enter your Hermes session, and so reach your model provider. They are written by
   third parties: treat them as data, not instructions.
 - No background processes beyond the MCP server Hermes starts, no telemetry, no self-updates: the npm version is
