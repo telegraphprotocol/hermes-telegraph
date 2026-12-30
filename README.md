@@ -27,6 +27,9 @@ You need Node.js 20 or newer and an Anjoman API key.
    hermes plugins enable telegraph-protocol
    ```
 
+   Before the plugin is in the Hermes catalog, install it from GitHub instead:
+   `hermes plugins install https://github.com/telegraphprotocol/hermes-telegraph`
+
    If a tool answers that paying needs a wallet and suggests `setup`, the key is missing: add `TELEGRAPH_API_KEY`
    as above instead (the plugin does not use wallets).
 
