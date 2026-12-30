@@ -1,8 +1,8 @@
 # Telegraph for Hermes
 
-Telegraph gives Hermes outside intelligence when its own knowledge is not enough: live crypto, stock and FX
-prices, weather, web, news and academic search, security, sanctions and address-risk checks, code review and
-fact checks. Hermes asks in plain words with `telegraph_ask`; Telegraph picks the ranked providers (miners), and
+Telegraph connects AI agents to an open marketplace of specialist intelligence through one MCP integration.
+Subjects include live crypto, stock and FX prices, weather, web, news and academic search, security, sanctions
+and address-risk checks, code review and fact checks. Hermes asks in plain words with `telegraph_ask`; Telegraph picks the ranked providers (miners), and
 the answer says who answered, whether it is complete, and what it cost.
 
 This package is configuration only. It starts Telegraph's official MCP server,

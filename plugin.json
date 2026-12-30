@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "telegraph-protocol",
   "version": "1.0.0",
-  "description": "Outside intelligence on demand for Hermes: live prices, FX, weather, web, news and academic search, security, sanctions and address-risk checks, code review and fact checks, answered by ranked providers through Telegraph's MCP server. Paid per answer from an Anjoman account.",
+  "description": "Telegraph connects AI agents to an open marketplace of specialist intelligence through one MCP integration. Describe what you need with telegraph_ask; Telegraph selects providers ranked by independently measured task performance, can combine several for one objective, and returns who answered, what it cost and any gaps. Paid per request from an Anjoman account; discovery tools are free.",
   "author": {
     "name": "Telegraph Protocol",
     "url": "https://telegraphprotocol.com"
